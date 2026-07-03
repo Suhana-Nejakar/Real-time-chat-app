@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: realtime-chat-application
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/chat_app}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:StacklyRealtimeChatJwtSecretKeyForDevelopmentOnlyChangeMeNow123456789}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    com.stackly.chat: INFO
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
